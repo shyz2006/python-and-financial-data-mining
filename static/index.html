@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>棱镜量化 · A 股研究工作台</title>
+    <link rel="stylesheet" href="static/style.css" />
+    <script src="static/echarts.min.js"></script>
+  </head>
+  <body>
+    <aside>
+      <div class="brand">
+        <svg viewBox="0 0 42 42" width="39">
+          <path fill="#a99aff" d="M1 36 20 3l6 11-13 22Z" />
+          <path fill="#725dff" d="m16 36 11-19 12 19Z" />
+          <path fill="#e1ddff" d="m16 36 6-10 17 10Z" />
+        </svg>
+        <div>棱镜量化<small>PRISM QUANT</small></div>
+      </div>
+      <nav></nav>
+      <div class="foot">
+        <svg id="waves" viewBox="0 0 210 190"></svg>
+        <div>
+          <b>Python 与金融数据挖掘</b
+          ><small>课程实验 &nbsp; / &nbsp; 2026 秋</small>
+        </div>
+      </div>
+    </aside>
+    <header>
+      <span id="crumb"></span>
+      <div class="flex">
+        <span class="status" id="dbStatus">连接检测中…</span>
+        <span id="authBox"></span>
+        <button id="screen" title="切换全屏"></button>
+        <button class="primary" id="export">导出分析</button>
+      </div>
+    </header>
+    <main>正在读取行情…</main>
+    <dialog id="exportDialog">
+      <form method="dialog"><button class="close">×</button></form>
+      <h2>导出分析</h2>
+      <div id="downloads"></div>
+    </dialog>
+    <dialog id="loginDialog">
+      <form method="dialog"><button class="close">×</button></form>
+      <h2>用户登录</h2>
+      <p id="loginHint">登录研究员账号后即可在线采集任意 A 股数据并写入 MySQL。</p>
+      <div class="stack login-form">
+        <input class="key-input" id="loginUser" value="admin" placeholder="账号，例如 admin" autocomplete="username" />
+        <input class="key-input" id="loginPass" type="password" placeholder="请输入密码" autocomplete="current-password" />
+        <button class="primary" id="loginSubmitBtn" type="button">立即登录</button>
+      </div>
+    </dialog>
+    <dialog id="collectDialog">
+      <form method="dialog"><button class="close">×</button></form>
+      <h2>采集新股票</h2>
+      <p>输入任意合法沪深 6 位 A 股代码，同步从腾讯财经与东方财富抓取行情和财报入库。</p>
+      <div class="chips" style="margin-top:12px">
+        <button type="button" class="chip" onclick="fillQuickCode('600000')">600000 浦发银行</button>
+        <button type="button" class="chip" onclick="fillQuickCode('000001')">000001 平安银行</button>
+        <button type="button" class="chip" onclick="fillQuickCode('601899')">601899 紫金矿业</button>
+        <button type="button" class="chip" onclick="fillQuickCode('600900')">600900 长江电力</button>
+      </div>
+      <div class="inline-form" style="margin-top:14px">
+        <input class="key-input" id="quickCode" maxlength="8" placeholder="例如 600000 或 sh600000" />
+        <button class="primary" id="collectSubmitBtn" type="button">采集并切换</button>
+      </div>
+    </dialog>
+    <div id="toast"></div>
+    <script src="static/dashboard.js"></script>
+  </body>
+</html>

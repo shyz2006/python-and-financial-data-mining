@@ -1,0 +1,24 @@
+# 环境变量与密钥（严禁提交）
+.env
+.env.*
+!.env.example
+
+# Python 缓存与本地打包依赖
+__pycache__/
+*.py[cod]
+.deps/
+
+# 临时工作文件、报告原稿与本地压缩包
+work/
+提交包/
+运行截图/_staging/
+*.doc
+*.docx
+*.pdf
+*.log
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

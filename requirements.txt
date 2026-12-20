@@ -1,0 +1,8 @@
+Flask>=3.0,<4
+pandas>=2.2,<3
+numpy>=1.26,<3
+scikit-learn>=1.5,<1.8
+requests>=2.31,<3
+PyMySQL[rsa]>=1.1,<2
+threadpoolctl>=3.2
+gunicorn>=23,<26; platform_system != "Windows"

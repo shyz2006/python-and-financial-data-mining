@@ -1,0 +1,8 @@
+*
+!app.py
+!market.py
+!requirements.txt
+!static/
+!static/**
+!data/
+!data/**

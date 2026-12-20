@@ -1,0 +1,17 @@
+# 将 your-domain.example 替换为已解析到本服务器的域名，Caddy 会自动申请并续期 HTTPS 证书
+your-domain.example {
+    encode gzip zstd
+
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options SAMEORIGIN
+        Referrer-Policy strict-origin-when-cross-origin
+    }
+
+    reverse_proxy 127.0.0.1:5088 {
+        transport http {
+            read_timeout 60s
+            write_timeout 60s
+        }
+    }
+}
